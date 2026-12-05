@@ -61,3 +61,7 @@ This project helps understand:
 - Two-way Binding
 - Bootstrap Integration
 - GitHub Pages Hosting
+
+## License
+
+MIT, see [LICENSE](LICENSE).
