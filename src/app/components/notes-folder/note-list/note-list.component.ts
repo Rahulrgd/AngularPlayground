@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NotesFolder } from '../../model/notesFolder.model';
@@ -8,7 +8,7 @@ import { NoteFolderDbService } from '../note-folder-db.service';
 
 @Component({
   selector: 'app-note-list',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './note-list.component.html',
   styleUrl: './note-list.component.css',
 })
