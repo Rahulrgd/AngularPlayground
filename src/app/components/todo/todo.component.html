@@ -10,83 +10,89 @@
         type="text"
         class="form-control"
         placeholder="Write your todo"
-      />
-      <div class="text-danger mt-1" *ngIf="titleRef.invalid && titleRef.touched">
-        <small *ngIf="titleRef.errors?.['required']">Title is required.</small>
-        <small *ngIf="titleRef.errors?.['minlength']">
-          Title must be at least 3 characters.
-        </small>
-      </div>
+        />
+      @if (titleRef.invalid && titleRef.touched) {
+        <div class="text-danger mt-1">
+          @if (titleRef.errors?.['required']) {
+            <small>Title is required.</small>
+          }
+          @if (titleRef.errors?.['minlength']) {
+            <small>
+              Title must be at least 3 characters.
+            </small>
+          }
+        </div>
+      }
     </div>
-  
+
     <div class="col-auto">
       <button
         [disabled]="titleRef.invalid"
         (click)="addTodo()"
         type="button"
         class="btn btn-primary"
-      >
+        >
         Add
       </button>
     </div>
   </form>
-  
+
 </div>
 
 <hr class="m-5" />
 
 <div>
-  <div
-    *ngIf="componentVisibility"
-    class="alert alert-success d-flex justify-content-center"
-    role="alert"
-  >
-    Todo created successfully!
-  </div>
-  <div
-    *ngIf="deleteTodoAlert"
-    class="alert alert-danger d-flex justify-content-center"
-    role="alert"
-  >
-    Todo deleted: {{ deletedTodoTitle }}
-  </div>
+  @if (componentVisibility) {
+    <div
+      class="alert alert-success d-flex justify-content-center"
+      role="alert"
+      >
+      Todo created successfully!
+    </div>
+  }
+  @if (deleteTodoAlert) {
+    <div
+      class="alert alert-danger d-flex justify-content-center"
+      role="alert"
+      >
+      Todo deleted: {{ deletedTodoTitle }}
+    </div>
+  }
 </div>
 
 <div class="container mt-4">
-  <div
-    class="row mt-4"
-    *ngFor="let todo of todos; let i = index"
-    style="align-items: center"
-  >
-    <div class="col-auto">
-      <input
-        type="checkbox"
-        class="form-check-input"
-        [(ngModel)]="todo.completed"
-      />
-    </div>
-
-    <div class="col">
-      <p
-        class="mb-0"
+  @for (todo of todos; track todo; let i = $index) {
+    <div
+      class="row mt-4"
+      style="align-items: center"
+      >
+      <div class="col-auto">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="todo.completed"
+          />
+      </div>
+      <div class="col">
+        <p
+          class="mb-0"
         [ngClass]="{
           'text-decoration-line-through text-muted': todo.completed
         }"
-      >
-        {{ todo.title }}
-      </p>
+          >
+          {{ todo.title }}
+        </p>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-primary" (click)="editTodo(i, todo.title)">
+          <i class="bi bi-pencil"></i>
+        </button>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-danger" (click)="deleteTodo(i, todo.title)">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
     </div>
-
-    <div class="col-auto">
-      <button class="btn btn-sm btn-primary" (click)="editTodo(i, todo.title)">
-        <i class="bi bi-pencil"></i>
-      </button>
-    </div>
-
-    <div class="col-auto">
-      <button class="btn btn-sm btn-danger" (click)="deleteTodo(i, todo.title)">
-        <i class="bi bi-trash"></i>
-      </button>
-    </div>
-  </div>
+  }
 </div>

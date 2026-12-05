@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NoteList } from '../../../model/noteList.model';
@@ -10,7 +10,7 @@ import { Note } from '../../../model/note.model';
 @Component({
   selector: 'app-notes',
   standalone: true, // ✅ Required when using `imports` in component
-  imports: [CommonModule, FormsModule, QuillModule],
+  imports: [FormsModule, QuillModule],
   templateUrl: './notes.component.html',
   styleUrls: ['./notes.component.css'], // ✅ fixed typo
 })

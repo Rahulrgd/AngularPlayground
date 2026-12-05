@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NotesFolder } from '../model/notesFolder.model';
 import { NoteList } from '../model/noteList.model';
 import { Note } from '../model/note.model';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { NoteFolderDbService } from './note-folder-db.service';
 import { RouterModule } from '@angular/router';
@@ -12,7 +12,7 @@ declare let bootstrap: any;
 @Component({
   selector: 'app-notes-folder',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule],
   templateUrl: './notes-folder.component.html',
   styleUrls: ['./notes-folder.component.css'],
 })
